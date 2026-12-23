@@ -40,6 +40,11 @@ jobs:
       - name: Tests
         run: ./gradlew :core:test --no-daemon
 
+      - name: APK (HyperConnect)
+        run: |
+          ./gradlew :hyperconnect:assembleDebug --no-daemon
+          cp hyperconnect/build/outputs/apk/debug/hyperconnect-debug.apk HyperConnect.apk
+
       - name: APK (arm64)
         run: |
           ./gradlew :app:assembleDebug -PhxAbi=arm64-v8a --no-daemon
@@ -65,6 +70,7 @@ jobs:
           mv HyperMagic-arm64.apk "HyperMagic-$TAG-arm64.apk"
           mv HyperMagic-armv7.apk "HyperMagic-$TAG-armv7.apk"
           mv HyperDreamed.apk "HyperDreamed-$TAG.apk"
+          mv HyperConnect.apk "HyperConnect-$TAG.apk"
           NOTES="docs/releases/$TAG.md"
           [ -f "$NOTES" ] || NOTES=README.md
           echo "notes=$NOTES" >> "$GITHUB_OUTPUT"
@@ -78,3 +84,4 @@ jobs:
             HyperMagic-${{ steps.names.outputs.tag }}-arm64.apk
             HyperMagic-${{ steps.names.outputs.tag }}-armv7.apk
             HyperDreamed-${{ steps.names.outputs.tag }}.apk
+            HyperConnect-${{ steps.names.outputs.tag }}.apk
